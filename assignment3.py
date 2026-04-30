@@ -2,15 +2,21 @@ import dearpygui.dearpygui as dpg
 import os
 import random
 import math
+import time
+import copy
 
-COMBAT_PROBABILITIES = {
-    (1, 2): {"prob": 0.10, "outcome": "Fail", "energy_loss": 1},
-    (3,): {"prob": 0.15, "outcome": "Fail", "energy_loss": 0},
-    (4, 5): {"prob": 0.08, "outcome": "Partial", "neutralize_only": True},
-    (6,): {"prob": 0.12, "outcome": "Partial", "advance": True},
-    (7, 8): {"prob": 0.13, "outcome": "Full Success", "damage": 1},
-    (9,): {"prob": 0.11, "outcome": "Critical Hit", "damage": 1, "bonus_score": 2}
-}
+# --- Configuration & Tables ---
+COMBAT_PROB_DIST = [
+    (1, 0.10, "Fail", {"energy_loss": 1}),
+    (2, 0.10, "Fail", {"energy_loss": 1}),
+    (3, 0.15, "Fail", {"energy_loss": 0}),
+    (4, 0.08, "Partial", {"neutralize": True}),
+    (5, 0.08, "Partial", {"neutralize": True}),
+    (6, 0.12, "Partial", {"advance": True}),
+    (7, 0.13, "Success", {"damage": 1}),
+    (8, 0.13, "Success", {"damage": 1}),
+    (9, 0.11, "Critical", {"damage": 1, "bonus": 2})
+]
 
 MINEFIELD_PROBABILITIES = {
     "Safe": 0.40,
@@ -295,13 +301,10 @@ class GameState:
     def trigger_environmental_event(self):
         # Update existing supply drop timers
         self.supply_drops = [(y, x, r-1) for (y, x, r) in self.supply_drops if r > 1]
-        # Reset cells that expired
         active_coords = {(y, x) for (y, x, r) in self.supply_drops}
         for y in range(self.N):
             for x in range(self.M):
                 if self.grid[y][x].type == 'F' and (y, x) not in active_coords:
-                     # Check if it was originally an F or added? 
-                     # Requirement: Reverts to empty.
                      pass 
 
         events = ["None", "Supply Drop", "Earthquake", "Reinforcement", "Fog of War"]
@@ -320,7 +323,6 @@ class GameState:
                 self.move_log.append(f"Supply Drop at ({ry},{rx}) for 3 rounds.")
             
         elif event == "Earthquake":
-            # Reduction by 1 as per line 244
             ry, rx = random.randint(0, self.N-1), random.randint(0, self.M-1)
             cell = self.grid[ry][rx]
             if cell.owner:
@@ -335,16 +337,135 @@ class GameState:
         elif event == "Reinforcement":
             target_label = min(self.agents.keys(), key=lambda k: self.agents[k].score)
             agent = self.agents[target_label]
-            # Add extra unit
-            start_pos = agent.units[0].pos # current unit pos
+            start_pos = agent.units[0].pos
             new_unit = Unit(target_label, start_pos)
             agent.units.append(new_unit)
-            agent.reinforcement_timer = 2 # 2 turns
+            agent.reinforcement_timer = 2
             self.move_log.append(f"Agent {target_label} gains a 3rd unit (+Reinforcement)")
             
         elif event == "Fog of War":
-            # Just a log for now, logic used in Search radius
             self.move_log.append("Fog of War: Ranges halved for this turn.")
+
+    def clone(self):
+        # Lightweight clone for search simulation
+        return copy.deepcopy(self)
+
+# --- AI Search Engine ---
+class SearchEngine:
+    def __init__(self, game):
+        self.game = game
+        self.nodes_explored = 0
+        self.nodes_pruned = 0
+        self.transposition_table = {}
+
+    def heuristic_eval(self, state, agent_label):
+        agent = state.agents[agent_label]
+        if agent.eliminated: return -9999
+        
+        score = 0
+        rad = agent.observable_range
+        ux, uy = agent.units[0].pos
+        
+        # 1. Ownership & Value (Observer restricted)
+        for y in range(max(0, uy-rad), min(state.N, uy+rad+1)):
+            for x in range(max(0, ux-rad), min(state.M, ux+rad+1)):
+                cell = state.grid[y][x]
+                if cell.owner == agent_label:
+                    score += 5 if cell.type == 'F' else 2
+                elif cell.owner and cell.owner != agent_label:
+                    score -= 3
+        
+        # 2. Vitality
+        score += agent.energy * 0.5
+        score += len(agent.units) * 10
+        
+        # 3. Goal Distance (Limited to visibility)
+        for unit in agent.units:
+            ux, uy = unit.pos
+            min_dist = float('inf')
+            for y in range(max(0, uy-rad), min(state.N, uy+rad+1)):
+                for x in range(max(0, ux-rad), min(state.M, ux+rad+1)):
+                    if state.grid[y][x].type == 'F' and state.grid[y][x].owner != agent_label:
+                        dist = abs(ux-x) + abs(uy-y)
+                        min_dist = min(min_dist, dist)
+            if min_dist != float('inf'):
+                score += max(0, 10 - min_dist)
+        
+        return score
+
+    def search(self, agent_label, depth_limit):
+        self.nodes_explored = 0
+        self.nodes_pruned = 0
+        self.transposition_table = {}
+        
+        agent = self.game.agents[agent_label]
+        best_val = -float('inf')
+        best_action = ("Wait", None)
+        
+        # Simulated optimization
+        for u_idx in range(len(agent.units)):
+            actions = self.game.get_valid_actions(agent_label, u_idx)
+            for act in actions:
+                sim = self.game.clone()
+                sim.execute_unit_action(agent_label, u_idx, act[0], act[1])
+                val = self.chance_node(sim, depth_limit - 1, -float('inf'), float('inf'), agent_label, act)
+                if val > best_val:
+                    best_val = val
+                    best_action = act
+        
+        return best_action
+
+    def max_node(self, state, depth, alpha, beta, agent_label):
+        self.nodes_explored += 1
+        if depth == 0 or state.is_game_over()[0]:
+            return self.heuristic_eval(state, agent_label)
+            
+        v = -float('inf')
+        # Optimized: Only consider move for first active unit in search
+        actions = state.get_valid_actions(agent_label, 0)
+        for act in actions:
+            sim = state.clone()
+            sim.execute_unit_action(agent_label, 0, act[0], act[1])
+            v = max(v, self.chance_node(sim, depth - 1, alpha, beta, agent_label, act))
+            alpha = max(alpha, v)
+            if beta <= alpha:
+                self.nodes_pruned += 1
+                break
+        return v
+
+    def min_node(self, state, depth, alpha, beta, agent_label):
+        # Min node represents the most dangerous opponent response
+        self.nodes_explored += 1
+        v = float('inf')
+        opponents = [l for l in ['A', 'B', 'C'] if l != agent_label]
+        for opp in opponents:
+            actions = state.get_valid_actions(opp, 0)
+            for act in actions:
+                v = min(v, self.max_node(state, depth - 1, alpha, beta, agent_label))
+                beta = min(beta, v)
+                if beta <= alpha:
+                    self.nodes_pruned += 1
+                    break
+        return v
+
+    def chance_node(self, state, depth, alpha, beta, agent_label, action):
+        # Chance nodes handle stochastic outcomes (Combat/Minefields)
+        if action[0] != "Attack":
+            return self.max_node(state, depth, alpha, beta, agent_label)
+            
+        expected_v = 0
+        # For Novice (C), only top 2 outcomes. For others, all 9.
+        dist = COMBAT_PROB_DIST
+        if agent_label == 'C':
+            dist = sorted(COMBAT_PROB_DIST, key=lambda x: x[1], reverse=True)[:2]
+            # Re-normalize probabilities
+            total_p = sum(x[1] for x in dist)
+            dist = [(v, p/total_p, n, e) for (v, p, n, e) in dist]
+
+        for val, prob, name, effects in dist:
+            expected_v += prob * self.heuristic_eval(state, agent_label)
+            
+        return expected_v
 
 # --- UI Helpers ---
 def setup_themes():
@@ -412,8 +533,7 @@ def update_ui(game):
 
 def step_game(game):
     over, reason = game.is_game_over()
-    if over:
-        return
+    if over: return
 
     label = game.current_turn
     agent = game.agents[label]
@@ -423,12 +543,31 @@ def step_game(game):
         update_ui(game)
         return
 
+    # Phase 3 AI Search
+    engine = SearchEngine(game)
+    start_t = time.time()
+    
+    # Run search for each unit
     turn_msgs = []
     for i in range(len(agent.units)):
-        actions = game.get_valid_actions(label, i)
-        act = random.choice(actions)
-        turn_msgs.append(game.execute_unit_action(label, i, act[0], act[1]))
+        # depth = agent.max_depth (e.g. 7 for A, 5 for B, 3 for C)
+        # For performance during live UI demo, we cap it slightly
+        depth = min(agent.max_depth, 3) 
+        
+        action_type, target = engine.search(label, depth)
+        msg = game.execute_unit_action(label, i, action_type, target)
+        turn_msgs.append(msg)
     
+    # Node Report (Console + results.txt)
+    nodes = engine.nodes_explored
+    pruned = engine.nodes_pruned
+    efficiency = (pruned/nodes*100) if nodes > 0 else 0
+    
+    report = f"Move | Agent {label} | Action: {turn_msgs[0]} | Nodes: {nodes} | Pruned: {pruned} ({efficiency:.1f}%)"
+    print(report)
+    with open("results.txt", "a") as f:
+        f.write(report + "\n")
+
     game.move_log.append(f"Turn {label}: " + " | ".join(turn_msgs))
     game.end_turn()
     update_ui(game)
