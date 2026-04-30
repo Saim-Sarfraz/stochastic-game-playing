@@ -279,7 +279,7 @@ def load_board(filename):
     except: return None
 
 def render_board(game):
-    if not dpg.is_item_attached("board_grid"): return
+    if not dpg.does_item_exist("board_grid"): return
     dpg.delete_item("board_grid", children_only=True)
     for y in range(game.N):
         with dpg.group(parent="board_grid", horizontal=True):
