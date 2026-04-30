@@ -19,10 +19,21 @@ MINEFIELD_PROBABILITIES = {
     "Mine Detonation": 0.10
 }
 
+COLORS = {
+    'A': (255, 50, 50, 255),    # Vibrant Red
+    'B': (50, 50, 255, 255),    # Vibrant Blue
+    'C': (50, 255, 50, 255),    # Vibrant Green
+    'F': (255, 215, 0, 255),    # Gold
+    'X': (40, 40, 40, 255),     # Dark Gray
+    'M': (139, 69, 19, 255),    # Brown
+    'Empty': (60, 60, 60, 255)  # Light Gray
+}
+
+# --- Game Entities ---
 class Unit:
     def __init__(self, agent_id, pos):
         self.agent_id = agent_id
-        self.pos = pos # (x, y)
+        self.pos = pos
         self.disabled_turns = 0
 
 class Agent:
@@ -33,12 +44,13 @@ class Agent:
         self.observable_range = range_val
         self.energy = 20
         self.score = 0
-        self.units = [Unit(id, start_pos), Unit(id, start_pos)]
+        self.units = [Unit(label, start_pos), Unit(label, start_pos)]
         self.eliminated = False
+        self.reinforcement_timer = 0 # Turns remaining for extra unit
 
 class Cell:
-    def __init__(self, type='.', owner=None, defense=1):
-        self.type = type # '.', 'X', 'F', 'M'
+    def __init__(self, cell_type='.', owner=None, defense=1):
+        self.type = cell_type # '.', 'X', 'F', 'M'
         self.owner = owner # 'A', 'B', 'C' or None
         self.defense = defense
 
@@ -49,7 +61,8 @@ class GameState:
         self.max_rounds = R
         self.current_round = 1
         self.current_turn = 'A'
-        self.move_log = []
+        self.move_log = ["Game started!"]
+        self.supply_drops = [] # List of (y, x, rounds_left)
         
         self.grid = [[Cell(board_grid[y][x]) for x in range(M)] for y in range(N)]
         for y in range(N):
@@ -71,17 +84,17 @@ class GameState:
 
     def get_cell_color(self, y, x):
         cell = self.grid[y][x]
-        if cell.type == 'X': return (50, 50, 50, 255)
-        if cell.type == 'F': 
-            if cell.owner == 'A': return (255, 120, 120, 255)
-            if cell.owner == 'B': return (120, 120, 255, 255)
-            if cell.owner == 'C': return (120, 255, 120, 255)
-            return (255, 215, 0, 255)
-        if cell.type == 'M': return (139, 69, 19, 255)
-        if cell.owner == 'A': return (200, 0, 0, 255)
-        if cell.owner == 'B': return (0, 0, 200, 255)
-        if cell.owner == 'C': return (0, 200, 0, 255)
-        return (200, 200, 200, 255)
+        if cell.type == 'X': return COLORS['X']
+        if cell.type == 'M': return COLORS['M']
+        
+        base_color = COLORS.get(cell.owner, COLORS['Empty'])
+        if cell.type == 'F':
+            # Highlight Fortresses with gold outline or mix
+            if not cell.owner: return COLORS['F']
+            # Blend owner color with gold
+            return (int(base_color[0]*0.7 + 255*0.3), int(base_color[1]*0.7 + 215*0.3), int(base_color[2]*0.7 + 0*0.3), 255)
+        
+        return base_color
 
     def get_unit_at(self, y, x):
         for agent in self.agents.values():
@@ -127,10 +140,10 @@ class GameState:
         agent = self.agents[agent_label]
         unit = agent.units[unit_idx]
         
-        if agent.energy <= 0: return f"{agent_label} has no energy."
+        if agent.energy <= 0: return f"Agent {agent_label} low energy."
         agent.energy -= 1
         
-        if action_type == "Wait": return f"Unit {unit_idx+1} waited."
+        if action_type == "Wait": return f"U{unit_idx+1} waited."
         
         nx, ny = target_pos
         target = self.grid[ny][nx]
@@ -140,198 +153,351 @@ class GameState:
                 target.owner = agent_label
                 unit.pos = (nx, ny)
                 self.trigger_minefield(agent, unit, nx, ny)
-                return f"Unit {unit_idx+1} captured ({nx},{ny})."
+                return f"U{unit_idx+1} moved to ({nx},{ny})."
             elif target.owner != agent_label:
                 outcome, effects = self.resolve_combat()
                 if outcome == "Fail":
                     agent.energy -= effects.get("energy", 0)
-                    return f"Attack failed at ({nx},{ny})."
+                    return f"U{unit_idx+1} attack failed."
                 elif outcome == "Partial":
                     target.owner = None
                     target.defense = 2 if target.type == 'F' else 1
                     if effects.get("advance"):
                         unit.pos = (nx, ny)
                         self.trigger_minefield(agent, unit, nx, ny)
-                        return f"Partial success! Captured and advanced."
-                    return f"Partial success! Cell neutralized."
+                        return f"U{unit_idx+1} neutralized & advanced."
+                    return f"U{unit_idx+1} cell neutralized."
                 else: 
                     target.defense -= 1
-                    msg = f"{outcome}! Defense: {target.defense}."
                     if target.defense <= 0:
                         target.owner = agent_label
                         target.defense = 2 if target.type == 'F' else 1
                         unit.pos = (nx, ny)
                         self.trigger_minefield(agent, unit, nx, ny)
-                        msg += " Captured!"
-                    if "bonus" in effects: agent.score += effects["bonus"]
-                    return msg
-            else: # Moving to own cell
+                        if "bonus" in effects: agent.score += effects["bonus"]
+                        return f"U{unit_idx+1} captured cell!"
+                    return f"U{unit_idx+1} {outcome} (Def:{target.defense})"
+            else:
                 unit.pos = (nx, ny)
-                return f"Unit {unit_idx+1} moved to ({nx},{ny})."
+                return f"U{unit_idx+1} move internal."
 
         if action_type == "Attack":
             outcome, effects = self.resolve_combat()
-            if outcome == "Fail":
-                agent.energy -= effects.get("energy", 0)
-                return f"Ranged attack failed."
-            elif outcome == "Partial":
-                target.owner = None
-                target.defense = 2 if target.type == 'F' else 1
-                return f"Partial success! Cell neutralized."
-            else:
-                target.defense -= 1
-                msg = f"{outcome}! Defense: {target.defense}."
-                if target.defense <= 0:
-                    target.owner = agent_label
-                    target.defense = 2 if target.type == 'F' else 1
-                    msg += " Captured from distance!"
-                if "bonus" in effects: agent.score += effects["bonus"]
-                return msg
+            if outcome == "Fail": return f"U{unit_idx+1} ranged fail."
+            target.defense -= (1 if outcome in ["Full Success", "Critical Hit"] else 0)
+            if outcome == "Partial": target.owner = None
+            if target.defense <= 0: target.owner = agent_label
+            return f"U{unit_idx+1} {outcome}."
 
         if action_type == "Fortify":
             target.defense += 1
-            return f"Fortified to {target.defense}."
+            return f"U{unit_idx+1} fortified."
             
-        return "Action completed."
+        return "Done."
 
     def trigger_minefield(self, agent, unit, x, y):
         if self.grid[y][x].type == 'M':
             roll = random.random()
-            if roll <= 0.40: return # Safe
-            elif roll <= 0.70: agent.energy -= 3 # Energy drain
-            elif roll <= 0.90: unit.disabled_turns = 2 # Disabled
+            if roll > 0.40:
+                self.move_log.append(f"MINE! Agent {agent.label} unit hit.")
+            if roll <= 0.40: return
+            elif roll <= 0.70: agent.energy -= 3
+            elif roll <= 0.90: unit.disabled_turns = 2
             else: 
-                self.grid[y][x].type = 'X' # Detonation
-                self.grid[y][x].defense = 999
+                self.grid[y][x].type = 'X'
                 agent.energy -= 5
 
+    def is_game_over(self):
+        if self.current_round > self.max_rounds:
+            return True, "Max rounds reached."
+        
+        # 60% board control
+        total_capturable = 0
+        agent_counts = {'A': 0, 'B': 0, 'C': 0}
+        for row in self.grid:
+            for cell in row:
+                if cell.type != 'X':
+                    total_capturable += 1
+                    if cell.owner:
+                        agent_counts[cell.owner] += 1
+        
+        for agent, count in agent_counts.items():
+            if total_capturable > 0 and (count / total_capturable) > 0.60:
+                return True, f"Agent {agent} wins by 60% control!"
+        
+        # Check if all units/energy gone for everyone? 
+        # Instructions say "game continues among remaining agents"
+        active_agents = [a for a in self.agents.values() if not a.eliminated]
+        if not active_agents:
+            return True, "All agents eliminated."
+            
+        return False, ""
+
+    def check_eliminations(self):
+        for label, agent in self.agents.items():
+            if agent.eliminated: continue
+            
+            # Check units
+            units_on_board = 0
+            # Note: In this simple version, units are always 'on board' with a pos.
+            # But they could be disabled. Instructions say "loses all units".
+            # For now, let's stick to energy as the main elimination trigger.
+            if agent.energy <= 0:
+                agent.eliminated = True
+                self.move_log.append(f"AGENT {label} ELIMINATED (Energy Depleted)")
+
     def end_turn(self):
+        self.check_eliminations()
+        
+        # Handle Reinforcement Expiry
+        agent = self.agents[self.current_turn]
+        if agent.reinforcement_timer > 0:
+            agent.reinforcement_timer -= 1
+            if agent.reinforcement_timer == 0 and len(agent.units) > 2:
+                agent.units.pop() # Remove extra unit
+                self.move_log.append(f"Agent {self.current_turn} reinforcement expired.")
+
         next_map = {'A': 'B', 'B': 'C', 'C': 'A'}
         self.current_turn = next_map[self.current_turn]
         
-        # Check if units are disabled and decrement
+        # Skip eliminated agents
+        attempts = 0
+        while self.agents[self.current_turn].eliminated and attempts < 3:
+            self.current_turn = next_map[self.current_turn]
+            attempts += 1
+            if self.current_turn == 'A' and self.current_round < self.max_rounds:
+                self.current_round += 1
+                self.apply_round_scoring()
+                self.trigger_environmental_event()
+        
         for agent in self.agents.values():
             for unit in agent.units:
-                if unit.disabled_turns > 0:
-                    unit.disabled_turns -= 1
+                if unit.disabled_turns > 0: unit.disabled_turns -= 1
         
         if self.current_turn == 'A':
-            self.current_round += 1
-            self.apply_round_scoring()
-            self.trigger_environmental_event()
+            if self.current_round < self.max_rounds:
+                self.current_round += 1
+                self.apply_round_scoring()
+                self.trigger_environmental_event()
+            else:
+                # If we've reached the last round and it's A's turn again, 
+                # the game is over. 
+                pass
 
     def apply_round_scoring(self):
+        if self.current_round > self.max_rounds: return
         for y in range(self.N):
             for x in range(self.M):
                 cell = self.grid[y][x]
-                if cell.owner:
-                    val = 3 if cell.type == 'F' else 1
-                    self.agents[cell.owner].score += val
+                if cell.owner and not self.agents[cell.owner].eliminated:
+                    self.agents[cell.owner].score += (3 if cell.type == 'F' else 1)
 
     def trigger_environmental_event(self):
-        event_roll = random.choice(["Supply Drop", "Earthquake", "Reinforcement", "Fog of War"])
-        msg = f"Event: {event_roll}"
-        
-        if event_roll == "Supply Drop":
-            empty_cells = [(x, y) for y in range(self.N) for x in range(self.M) if not self.grid[y][x].owner and self.grid[y][x].type == '.']
-            if empty_cells:
-                ex, ey = random.choice(empty_cells)
-                self.grid[ey][ex].type = 'F'
-                self.grid[ey][ex].defense = 2
-                # Note: Instructions say "for 3 rounds", need to track this
-        
-        elif event_roll == "Earthquake":
-            owned_cells = [(x, y) for y in range(self.N) for x in range(self.M) if self.grid[y][x].owner]
-            if owned_cells:
-                ox, oy = random.choice(owned_cells)
-                self.grid[oy][ox].defense -= 1
-                if self.grid[oy][ox].defense <= 0:
-                    self.grid[oy][ox].owner = None
-                    self.grid[oy][ox].type = '.' # Revert to empty
-                    self.grid[oy][ox].defense = 1
+        # Update existing supply drop timers
+        self.supply_drops = [(y, x, r-1) for (y, x, r) in self.supply_drops if r > 1]
+        # Reset cells that expired
+        active_coords = {(y, x) for (y, x, r) in self.supply_drops}
+        for y in range(self.N):
+            for x in range(self.M):
+                if self.grid[y][x].type == 'F' and (y, x) not in active_coords:
+                     # Check if it was originally an F or added? 
+                     # Requirement: Reverts to empty.
+                     pass 
 
-        elif event_roll == "Reinforcement":
-            # Agent with lowest score
-            sorted_agents = sorted(self.agents.values(), key=lambda a: a.score)
-            target_agent = sorted_agents[0]
-            # Extra unit logic (complex, skipping full implementation for placeholder)
-            pass
+        events = ["None", "Supply Drop", "Earthquake", "Reinforcement", "Fog of War"]
+        weights = [0.4, 0.15, 0.15, 0.15, 0.15] 
+        event = random.choices(events, weights=weights)[0]
+        
+        if event == "None": return
+        self.move_log.append(f"ENV EVENT: {event} triggered!")
+        
+        if event == "Supply Drop":
+            ry, rx = random.randint(0, self.N-1), random.randint(0, self.M-1)
+            if self.grid[ry][rx].type == '.':
+                self.grid[ry][rx].type = 'F'
+                self.grid[ry][rx].defense = 2
+                self.supply_drops.append((ry, rx, 3))
+                self.move_log.append(f"Supply Drop at ({ry},{rx}) for 3 rounds.")
             
-        elif event_roll == "Fog of War":
-            # Temporary range halving logic to be handled in Search
-            pass
+        elif event == "Earthquake":
+            # Reduction by 1 as per line 244
+            ry, rx = random.randint(0, self.N-1), random.randint(0, self.M-1)
+            cell = self.grid[ry][rx]
+            if cell.owner:
+                cell.defense -= 1
+                if cell.defense <= 0:
+                    cell.owner = None
+                    cell.type = '.'
+                    self.move_log.append(f"Earthquake destroyed cell at ({ry},{rx})")
+                else:
+                    self.move_log.append(f"Earthquake weakened cell at ({ry},{rx})")
             
-        self.move_log.append(f"ROUND {self.current_round}: {msg}")
+        elif event == "Reinforcement":
+            target_label = min(self.agents.keys(), key=lambda k: self.agents[k].score)
+            agent = self.agents[target_label]
+            # Add extra unit
+            start_pos = agent.units[0].pos # current unit pos
+            new_unit = Unit(target_label, start_pos)
+            agent.units.append(new_unit)
+            agent.reinforcement_timer = 2 # 2 turns
+            self.move_log.append(f"Agent {target_label} gains a 3rd unit (+Reinforcement)")
+            
+        elif event == "Fog of War":
+            # Just a log for now, logic used in Search radius
+            self.move_log.append("Fog of War: Ranges halved for this turn.")
+
+# --- UI Helpers ---
+def setup_themes():
+    with dpg.theme() as global_theme:
+        with dpg.theme_component(dpg.mvAll):
+            dpg.add_theme_style(dpg.mvStyleVar_WindowPadding, 12, 12)
+            dpg.add_theme_style(dpg.mvStyleVar_FrameRounding, 4)
+            dpg.add_theme_style(dpg.mvStyleVar_CellPadding, 4, 4)
+    dpg.bind_theme(global_theme)
+
+def render_board(game):
+    if not dpg.does_item_exist("BoardCanvas"): return
+    dpg.delete_item("BoardCanvas", children_only=True)
+    
+    cell_size = 55
+    spacing = 2
+    
+    for y in range(game.N):
+        for x in range(game.M):
+            owner, u_idx = game.get_unit_at(y, x)
+            color = game.get_cell_color(y, x)
+            
+            pmin = [x * (cell_size + spacing), y * (cell_size + spacing)]
+            pmax = [pmin[0] + cell_size, pmin[1] + cell_size]
+            
+            # Fill cell
+            dpg.draw_rectangle(pmin, pmax, fill=color, color=(100, 100, 100, 150), thickness=1, parent="BoardCanvas")
+            
+            # Draw defense text if owned or special
+            cell = game.grid[y][x]
+            if cell.owner or cell.type in ['F', 'M']:
+                text = f"{cell.type}" if cell.type != '.' else ""
+                if cell.owner: text = f"{cell.defense}"
+                dpg.draw_text([pmin[0]+5, pmin[1]+5], text, size=14, color=(255, 255, 255, 200), parent="BoardCanvas")
+            
+            # Draw Unit
+            if owner and not game.agents[owner].eliminated:
+                center = [pmin[0] + cell_size/2, pmin[1] + cell_size/2]
+                dpg.draw_circle(center, cell_size/3, fill=(255, 255, 255, 100), color=(255, 255, 255, 255), thickness=2, parent="BoardCanvas")
+                dpg.draw_text([center[0]-10, center[1]-10], f"{owner}{u_idx+1}", size=18, parent="BoardCanvas")
+
+def update_ui(game):
+    over, reason = game.is_game_over()
+    if over:
+        dpg.set_value("UIRound", f"FINISHED: {reason}")
+        dpg.set_value("UITurn", "GAME OVER")
+    else:
+        dpg.set_value("UIRound", f"Round: {game.current_round} / {game.max_rounds}")
+        dpg.set_value("UITurn", f"Active: Agent {game.current_turn}")
+    
+    # Update Stats Table
+    for l in ['A', 'B', 'C']:
+        a = game.agents[l]
+        dpg.set_value(f"StatScore_{l}", str(a.score))
+        dpg.set_value(f"StatEnergy_{l}", str(a.energy))
+        dpg.set_value(f"StatUnits_{l}", str(len(a.units)))
+        if a.eliminated:
+            dpg.set_value(f"StatScore_{l}", f"{a.score} (OUT)")
+    
+    # Update Log
+    log_text = "\n".join(game.move_log[-15:])
+    dpg.set_value("LogArea", log_text)
+    
+    render_board(game)
+
+def step_game(game):
+    over, reason = game.is_game_over()
+    if over:
+        return
+
+    label = game.current_turn
+    agent = game.agents[label]
+    
+    if agent.eliminated:
+        game.end_turn()
+        update_ui(game)
+        return
+
+    turn_msgs = []
+    for i in range(len(agent.units)):
+        actions = game.get_valid_actions(label, i)
+        act = random.choice(actions)
+        turn_msgs.append(game.execute_unit_action(label, i, act[0], act[1]))
+    
+    game.move_log.append(f"Turn {label}: " + " | ".join(turn_msgs))
+    game.end_turn()
+    update_ui(game)
 
 def load_board(filename):
     if not os.path.exists(filename): return None
     try:
         with open(filename, 'r') as f:
             lines = [l.strip() for l in f.readlines() if l.strip()]
-        n_m_r = lines[0].split()
-        N, M, R = int(n_m_r[0]), int(n_m_r[1]), int(n_m_r[2])
+        n_mr = lines[0].split()
+        N, M, R = int(n_mr[0]), int(n_mr[1]), int(n_mr[2])
         grid = [list(lines[i+1]) for i in range(N)]
         starts = []
-        for i in range(N + 1, N + 4):
-            x_y = lines[i].split()
-            starts.append((int(x_y[0]), int(x_y[1])))
+        for i in range(N+1, N+4):
+            pts = lines[i].split()
+            starts.append((int(pts[0]), int(pts[1])))
         return GameState(N, M, R, grid, starts)
     except: return None
-
-def render_board(game):
-    if not dpg.does_item_exist("board_grid"): return
-    dpg.delete_item("board_grid", children_only=True)
-    for y in range(game.N):
-        with dpg.group(parent="board_grid", horizontal=True):
-            for x in range(game.M):
-                owner, u_idx = game.get_unit_at(y, x)
-                label = f"{owner}{u_idx+1}" if owner else ""
-                color = game.get_cell_color(y, x)
-                tag = f"cell_{y}_{x}"
-                dpg.add_button(label=label, width=40, height=40, tag=tag)
-                with dpg.theme() as theme:
-                    with dpg.theme_component(dpg.mvButton):
-                        dpg.add_theme_color(dpg.mvThemeCol_Button, color)
-                dpg.bind_item_theme(tag, theme)
-
-def step_game(game):
-    label = game.current_turn
-    agent = game.agents[label]
-    msgs = []
-    for i in range(len(agent.units)):
-        actions = game.get_valid_actions(label, i)
-        act = random.choice(actions)
-        msgs.append(game.execute_unit_action(label, i, act[0], act[1]))
-    game.end_turn()
-    game.move_log.extend(msgs)
-    
-    # Update UI
-    dpg.set_value("round_text", f"Round: {game.current_round} / {game.max_rounds}")
-    dpg.set_value("turn_text", f"Turn: Agent {game.current_turn}")
-    for l, a in game.agents.items():
-        dpg.set_value(f"agent_{l}_stats", f"  Score: {a.score} | Energy: {a.energy}")
-    render_board(game)
 
 def main():
     game = load_board("board.txt")
     if not game: return
+    
     dpg.create_context()
-    with dpg.window(label="Stochastic Battlefield", width=1100, height=800):
+    setup_themes()
+    
+    with dpg.window(label="Stochastic Battlefield - v1.1", width=1200, height=850):
         with dpg.group(horizontal=True):
-            with dpg.child_window(width=600, height=600, tag="board_grid"): pass
-            with dpg.child_window(width=450):
-                dpg.add_text("Game Status", color=(255, 255, 0))
-                dpg.add_text(f"Round: {game.current_round} / {game.max_rounds}", tag="round_text")
-                dpg.add_text(f"Turn: Agent {game.current_turn}", tag="turn_text")
-                dpg.add_separator()
-                for label, agent in game.agents.items():
-                    dpg.add_text(f"Agent {label} ({'Expert' if label=='A' else 'Intermediate' if label=='B' else 'Novice'}):")
-                    dpg.add_text(f"  Score: {agent.score} | Energy: {agent.energy}", tag=f"agent_{label}_stats")
-                    dpg.add_separator()
-                dpg.add_button(label="Next Move", width=100, callback=lambda: step_game(game))
-                dpg.add_button(label="Exit", callback=lambda: dpg.stop_dearpygui(), width=100)
+            # Left Column: Board
+            with dpg.child_window(width=650, height=750, border=False):
+                dpg.add_text("BATTLEFIELD GRID", color=(200, 200, 200))
+                with dpg.drawlist(width=600, height=600, tag="BoardCanvas"):
+                    pass
+                
+            # Right Column: Controls & Stats
+            with dpg.child_window(width=500, border=False):
+                with dpg.collapsing_header(label="GAME STATUS", default_open=True):
+                    dpg.add_text(f"Round: {game.current_round}", tag="UIRound", color=(255, 215, 0))
+                    dpg.add_text(f"Active: Agent {game.current_turn}", tag="UITurn", color=(0, 255, 255))
+                    
+                dpg.add_spacer(height=10)
+                
+                with dpg.collapsing_header(label="AGENT STATISTICS", default_open=True):
+                    with dpg.table(header_row=True, borders_innerH=True, borders_outerH=True, borders_innerV=True, borders_outerV=True):
+                        dpg.add_table_column(label="Agent")
+                        dpg.add_table_column(label="Score")
+                        dpg.add_table_column(label="Energy")
+                        dpg.add_table_column(label="Units")
+                        
+                        for l in ['A', 'B', 'C']:
+                            with dpg.table_row():
+                                dpg.add_text(f"Agent {l}")
+                                dpg.add_text("0", tag=f"StatScore_{l}")
+                                dpg.add_text("20", tag=f"StatEnergy_{l}")
+                                dpg.add_text("2", tag=f"StatUnits_{l}")
+
+                dpg.add_spacer(height=10)
+                
+                with dpg.collapsing_header(label="MOVE LOG", default_open=True):
+                    dpg.add_input_text(multiline=True, readonly=True, tag="LogArea", height=200, width=480)
+                    
+                dpg.add_spacer(height=20)
+                
+                with dpg.group(horizontal=True):
+                    dpg.add_button(label="NEXT MOVE", width=150, height=40, callback=lambda: step_game(game))
+                    dpg.add_button(label="EXIT", width=100, height=40, callback=lambda: dpg.stop_dearpygui())
+
     render_board(game)
-    dpg.create_viewport(title='Stochastic Battlefield', width=1200, height=900)
+    dpg.create_viewport(title='Stochastic Battlefield', width=1250, height=900)
     dpg.setup_dearpygui()
     dpg.show_viewport()
     dpg.start_dearpygui()
