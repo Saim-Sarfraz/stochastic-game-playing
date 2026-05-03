@@ -515,7 +515,6 @@ def update_ui(game):
 def step_game(game):
     over, reason = game.is_game_over()
     if over:
-        display_summary(game)
         return
     label = game.current_turn
     agent = game.agents[label]
@@ -546,12 +545,28 @@ def step_game(game):
 
 def display_summary(game):
     over, reason = game.is_game_over()
-    summary = "\n=== FINAL SUMMARY TABLE ===\nAgent      | Explored     | Pruned       | Efficiency\n" + "-"*55 + "\n"
+    
+    # Calculate winner by score
+    scores = [(l, a.score) for l, a in game.agents.items()]
+    scores.sort(key=lambda x: x[1], reverse=True)
+    w_label, w_score = scores[0]
+    
+    summary = "\n=== FINAL SUMMARY TABLE ===\n"
+    summary += f"{'Agent':<10} | {'Explored':<12} | {'Pruned':<12} | {'Efficiency'}\n"
+    summary += "-" * 55 + "\n"
     for l in ['A', 'B', 'C']:
         s = game.stats[l]
         eff = (s['pruned']/s['explored']*100) if s['explored'] > 0 else 0
         summary += f"{l:<10} | {s['explored']:<12,} | {s['pruned']:<12,} | {eff:.1f}%\n"
-    summary += f"\nWinner: {reason}\n"
+    
+    if "eliminated" in reason or "rounds reached" in reason:
+        res_winner = f"Agent {w_label} (Score: {w_score})"
+    else:
+        res_winner = reason
+        
+    summary += f"\nGame Over Reason: {reason}\n"
+    summary += f"Final Winner: {res_winner}\n"
+    
     print(summary)
     with open("results.txt", "a") as f: f.write(summary)
 

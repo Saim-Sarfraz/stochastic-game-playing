@@ -1,84 +1,243 @@
-Move | Agent A | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 168 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 168 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 168 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 168 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 168 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 168 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 168 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 168 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 168 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 waited. | Nodes: 78 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 168 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 moved to (1,0). | Nodes: 184 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 moved to (6,0). | Nodes: 286 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 moved to (4,7). | Nodes: 300 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 move internal. | Nodes: 330 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 moved to (5,0). | Nodes: 349 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 moved to (1,7). | Nodes: 366 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 moved to (3,0). | Nodes: 386 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 moved to (4,0). | Nodes: 408 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 move internal. | Nodes: 541 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 moved to (3,2). | Nodes: 527 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 fortified. | Nodes: 389 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 move internal. | Nodes: 483 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 move internal. | Nodes: 642 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 neutralized & advanced. | Nodes: 419 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 move internal. | Nodes: 458 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 attack failed. | Nodes: 446 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 moved to (3,1). | Nodes: 610 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 moved to (1,5). | Nodes: 679 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 moved to (2,4). | Nodes: 33 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 move internal. | Nodes: 368 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 move internal. | Nodes: 1057 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 waited. | Nodes: 468 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 1056 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 attack failed. | Nodes: 6 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 1056 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 move internal. | Nodes: 45 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 moved to (1,0). | Nodes: 184 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 moved to (6,0). | Nodes: 286 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 moved to (4,7). | Nodes: 300 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 move internal. | Nodes: 330 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 moved to (5,0). | Nodes: 349 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 moved to (1,7). | Nodes: 366 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 moved to (3,0). | Nodes: 386 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 moved to (4,0). | Nodes: 407 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 move internal. | Nodes: 541 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 captured cell! | Nodes: 317 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 move internal. | Nodes: 205 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 moved to (0,7). | Nodes: 401 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 move internal. | Nodes: 578 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 captured cell! | Nodes: 448 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 moved to (1,5). | Nodes: 682 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 attack failed. | Nodes: 583 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 neutralized & advanced. | Nodes: 365 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 move internal. | Nodes: 1056 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 move internal. | Nodes: 349 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 attack failed. | Nodes: 374 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 1056 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 captured cell! | Nodes: 442 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 attack failed. | Nodes: 271 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 1011 | Pruned: 0 (0.0%)
-Move | Agent A | Action: U1 attack failed. | Nodes: 36 | Pruned: 0 (0.0%)
-Move | Agent B | Action: U1 attack failed. | Nodes: 30 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 waited. | Nodes: 1011 | Pruned: 0 (0.0%)
-Move | Agent C | Action: U1 move internal. | Nodes: 45 | Pruned: 0 (0.0%)
+Move 1 | Agent A | Action: Move
+Nodes explored: 2,353 | Pruned: 98
+Avg Utility: 30.25
+
+Move 1 | Agent B | Action: Wait
+Nodes explored: 181 | Pruned: 47
+Avg Utility: 42.75
+
+Move 1 | Agent C | Action: Move
+Nodes explored: 24 | Pruned: 4
+Avg Utility: 51.75
+
+Move 2 | Agent A | Action: Move
+Nodes explored: 1,951 | Pruned: 98
+Avg Utility: 27.25
+
+Move 2 | Agent B | Action: Wait
+Nodes explored: 431 | Pruned: 116
+Avg Utility: 40.50
+
+Move 2 | Agent C | Action: Move
+Nodes explored: 26 | Pruned: 6
+Avg Utility: 53.75
+
+Move 3 | Agent A | Action: Move
+Nodes explored: 2,917 | Pruned: 168
+Avg Utility: 23.75
+
+Move 3 | Agent B | Action: Wait
+Nodes explored: 652 | Pruned: 193
+Avg Utility: 51.00
+
+Move 3 | Agent C | Action: Move
+Nodes explored: 26 | Pruned: 6
+Avg Utility: 55.75
+
+Move 4 | Agent A | Action: Move
+Nodes explored: 4,811 | Pruned: 240
+Avg Utility: 20.25
+
+Move 4 | Agent B | Action: Wait
+Nodes explored: 784 | Pruned: 228
+Avg Utility: 47.75
+
+Move 4 | Agent C | Action: Move
+Nodes explored: 42 | Pruned: 8
+Avg Utility: 51.75
+
+Move 5 | Agent A | Action: Move
+Nodes explored: 4,258 | Pruned: 288
+Avg Utility: 20.25
+
+Move 5 | Agent B | Action: Wait
+Nodes explored: 582 | Pruned: 166
+Avg Utility: 46.00
+
+Move 5 | Agent C | Action: Move
+Nodes explored: 31 | Pruned: 7
+Avg Utility: 52.75
+
+Move 6 | Agent A | Action: Move
+Nodes explored: 3,402 | Pruned: 242
+Avg Utility: 22.75
+
+Move 6 | Agent B | Action: Wait
+Nodes explored: 392 | Pruned: 110
+Avg Utility: -3305.17
+
+Move 6 | Agent C | Action: Move
+Nodes explored: 31 | Pruned: 7
+Avg Utility: 51.75
+
+Move 7 | Agent A | Action: Move
+Nodes explored: 2,428 | Pruned: 456
+Avg Utility: 30.75
+
+Move 7 | Agent B | Action: Wait
+Nodes explored: 1,330 | Pruned: 12
+Avg Utility: -9999.00
+
+Move 7 | Agent C | Action: Move
+Nodes explored: 34 | Pruned: 10
+Avg Utility: 49.75
+
+Move 8 | Agent A | Action: Move
+Nodes explored: 2,259 | Pruned: 308
+Avg Utility: 30.89
+
+Move 8 | Agent C | Action: Move
+Nodes explored: 36 | Pruned: 12
+Avg Utility: 46.25
+
+Move 9 | Agent A | Action: Wait
+Nodes explored: 1,784 | Pruned: 226
+Avg Utility: -4985.75
+
+Move 9 | Agent C | Action: Move
+Nodes explored: 38 | Pruned: 14
+Avg Utility: 35.25
+
+Move 10 | Agent A | Action: Wait
+Nodes explored: 127 | Pruned: 28
+Avg Utility: -9999.00
+
+Move 10 | Agent C | Action: Wait
+Nodes explored: 48 | Pruned: 0
+Avg Utility: -9999.00
+
+
+=== FINAL SUMMARY TABLE ===
+Agent      | Explored     | Pruned       | Efficiency
+-------------------------------------------------------
+A          | 26,290       | 2,152        | 8.2%
+B          | 4,352        | 872          | 20.0%
+C          | 336          | 74           | 22.0%
+
+Winner: All agents eliminated.
+Move 1 | Agent A | Action: Move
+Nodes explored: 2,280 | Pruned: 86
+Avg Utility: 29.25
+
+Move 1 | Agent B | Action: Wait
+Nodes explored: 158 | Pruned: 42
+Avg Utility: 42.75
+
+Move 1 | Agent C | Action: Move
+Nodes explored: 24 | Pruned: 4
+Avg Utility: 51.75
+
+Move 2 | Agent A | Action: Move
+Nodes explored: 2,193 | Pruned: 110
+Avg Utility: 27.25
+
+Move 2 | Agent B | Action: Wait
+Nodes explored: 242 | Pruned: 60
+Avg Utility: 38.75
+
+Move 2 | Agent C | Action: Move
+Nodes explored: 26 | Pruned: 6
+Avg Utility: 53.75
+
+Move 3 | Agent A | Action: Move
+Nodes explored: 2,899 | Pruned: 168
+Avg Utility: 26.25
+
+Move 3 | Agent B | Action: Wait
+Nodes explored: 173 | Pruned: 54
+Avg Utility: 34.75
+
+Move 3 | Agent C | Action: Move
+Nodes explored: 26 | Pruned: 6
+Avg Utility: 55.75
+
+Move 4 | Agent A | Action: Wait
+Nodes explored: 4,409 | Pruned: 278
+Avg Utility: 22.75
+
+Move 4 | Agent B | Action: Wait
+Nodes explored: 290 | Pruned: 88
+Avg Utility: 30.75
+
+Move 4 | Agent C | Action: Move
+Nodes explored: 32 | Pruned: 8
+Avg Utility: 57.75
+
+Move 5 | Agent A | Action: Move
+Nodes explored: 3,718 | Pruned: 287
+Avg Utility: 23.75
+
+Move 5 | Agent B | Action: Wait
+Nodes explored: 270 | Pruned: 87
+Avg Utility: 23.75
+
+Move 5 | Agent C | Action: Move
+Nodes explored: 35 | Pruned: 7
+Avg Utility: 58.75
+
+Move 6 | Agent A | Action: Move
+Nodes explored: 2,802 | Pruned: 241
+Avg Utility: 25.25
+
+Move 6 | Agent B | Action: Wait
+Nodes explored: 225 | Pruned: 72
+Avg Utility: 16.75
+
+Move 6 | Agent C | Action: Move
+Nodes explored: 31 | Pruned: 7
+Avg Utility: 57.75
+
+Move 7 | Agent A | Action: Move
+Nodes explored: 4,644 | Pruned: 233
+Avg Utility: 30.25
+
+Move 7 | Agent B | Action: Wait
+Nodes explored: 218 | Pruned: 66
+Avg Utility: 9.75
+
+Move 7 | Agent C | Action: Move
+Nodes explored: 29 | Pruned: 9
+Avg Utility: 56.75
+
+Move 8 | Agent A | Action: Move
+Nodes explored: 2,878 | Pruned: 192
+Avg Utility: 30.25
+
+Move 8 | Agent B | Action: Wait
+Nodes explored: 970 | Pruned: 382
+Avg Utility: 4.38
+
+Move 8 | Agent C | Action: Wait
+Nodes explored: 22 | Pruned: 10
+Avg Utility: 53.25
+
+Move 9 | Agent A | Action: Move
+Nodes explored: 3,050 | Pruned: 174
+Avg Utility: 31.25
+
+Move 9 | Agent B | Action: Wait
+Nodes explored: 919 | Pruned: 117
+Avg Utility: -7496.88
+
+Move 9 | Agent C | Action: Wait
+Nodes explored: 22 | Pruned: 10
+Avg Utility: 49.25
+
+Move 10 | Agent A | Action: Wait
+Nodes explored: 130 | Pruned: 34
+Avg Utility: -9999.00
+
+Move 10 | Agent C | Action: Wait
+Nodes explored: 37 | Pruned: 0
+Avg Utility: -9999.00
+
+
+=== FINAL SUMMARY TABLE ===
+Agent      | Explored     | Pruned       | Efficiency
+-------------------------------------------------------
+A          | 29,003       | 1,803        | 6.2%
+B          | 3,465        | 968          | 27.9%
+C          | 284          | 67           | 23.6%
+
+Game Over Reason: All agents eliminated.
+Final Winner: Agent A (Score: 93)
