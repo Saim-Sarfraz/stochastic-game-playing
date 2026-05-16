@@ -1,0 +1,115 @@
+# Statistical Analysis Results
+
+## Dataset: depth_5
+Games analyzed: 5
+### Win Rates:
+- Agent A: 80.00%
+- Agent B: 0.00%
+- Agent C: 20.00%
+
+### Average Stats per Game:
+- Agent A:
+  - Avg Total Nodes Explored: 3,609.6
+  - Avg Pruning Efficiency: 18.18%
+  - Avg Nodes per Turn: 361.0
+- Agent B:
+  - Avg Total Nodes Explored: 5,675.8
+  - Avg Pruning Efficiency: 22.82%
+  - Avg Nodes per Turn: 699.2
+- Agent C:
+  - Avg Total Nodes Explored: 294.2
+  - Avg Pruning Efficiency: 23.56%
+  - Avg Nodes per Turn: 30.0
+
+==============================
+
+## Dataset: depth_7
+Games analyzed: 5
+### Win Rates:
+- Agent A: 80.00%
+- Agent B: 0.00%
+- Agent C: 0.00%
+
+### Average Stats per Game:
+- Agent A:
+  - Avg Total Nodes Explored: 31,580.2
+  - Avg Pruning Efficiency: 6.44%
+  - Avg Nodes per Turn: 3,158.0
+- Agent B:
+  - Avg Total Nodes Explored: 4,903.8
+  - Avg Pruning Efficiency: 24.04%
+  - Avg Nodes per Turn: 624.9
+- Agent C:
+  - Avg Total Nodes Explored: 291.4
+  - Avg Pruning Efficiency: 24.52%
+  - Avg Nodes per Turn: 29.8
+
+==============================
+
+## Dataset: deterministic
+Games analyzed: 5
+### Win Rates:
+- Agent A: 100.00%
+- Agent B: 0.00%
+- Agent C: 0.00%
+
+### Average Stats per Game:
+- Agent A:
+  - Avg Total Nodes Explored: 4,371.2
+  - Avg Pruning Efficiency: 18.02%
+  - Avg Nodes per Turn: 437.1
+- Agent B:
+  - Avg Total Nodes Explored: 6,176.2
+  - Avg Pruning Efficiency: 20.92%
+  - Avg Nodes per Turn: 749.1
+- Agent C:
+  - Avg Total Nodes Explored: 296.6
+  - Avg Pruning Efficiency: 22.44%
+  - Avg Nodes per Turn: 30.3
+
+==============================
+
+## Dataset: deterministic_noprune
+Games analyzed: 5
+### Win Rates:
+- Agent A: 80.00%
+- Agent B: 0.00%
+- Agent C: 20.00%
+
+### Average Stats per Game:
+- Agent A:
+  - Avg Total Nodes Explored: 8,397.2
+  - Avg Pruning Efficiency: 0.00%
+  - Avg Nodes per Turn: 839.7
+- Agent B:
+  - Avg Total Nodes Explored: 20,597.2
+  - Avg Pruning Efficiency: 0.00%
+  - Avg Nodes per Turn: 2,528.6
+- Agent C:
+  - Avg Total Nodes Explored: 565.4
+  - Avg Pruning Efficiency: 0.00%
+  - Avg Nodes per Turn: 57.9
+
+==============================
+
+## Impact of Depth Limit (Agent A)
+- Depth 5 Avg Explored: 3,609.6
+- Depth 7 Avg Explored: 31,580.2
+- Depth 5 Win Rate: 80.00%
+- Depth 7 Win Rate: 80.00%
+- Search Effort Increase: 8.75x
+
+
+## Impact of Stochasticity
+| Agent | Deterministic Win Rate | Stochastic (D5) Win Rate |
+|-------|------------------------|---------------------------|
+| A | 100.00% | 80.00% |
+| B | 0.00% | 0.00% |
+| C | 0.00% | 20.00% |
+
+## Impact of Alpha-Beta Pruning (Deterministic Mode)
+| Agent | With Pruning (Avg Nodes) | Without Pruning (Avg Nodes) | Efficiency Gain |
+|-------|-------------------------|----------------------------|-----------------|
+| A | 4,371.2 | 8,397.2 | 1.92x fewer nodes |
+| B | 6,176.2 | 20,597.2 | 3.33x fewer nodes |
+| C | 296.6 | 565.4 | 1.91x fewer nodes |

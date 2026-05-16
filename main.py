@@ -1,3 +1,4 @@
+# pyrefly: ignore [missing-import]
 import dearpygui.dearpygui as dpg
 import os
 import random
@@ -24,7 +25,8 @@ MINEFIELD_PROBABILITIES = {
     "Unit Disabled": 0.20,
     "Mine Detonation": 0.10
 }
-
+ENABLE_CHANCE_EVENTS = True
+ENABLE_PRUNING = True
 COLORS = {
     'A': (255, 50, 50, 255),    # Vibrant Red
     'B': (50, 50, 255, 255),    # Vibrant Blue
@@ -430,7 +432,7 @@ class SearchEngine:
             val = self.chance_node(state, depth, alpha, beta, original_agent, 0, act)
             v = max(v, val)
             alpha = max(alpha, v)
-            if beta <= alpha:
+            if ENABLE_PRUNING and beta <= alpha:
                 self.nodes_pruned += 1
                 break
         return v
@@ -449,23 +451,31 @@ class SearchEngine:
             val = self.chance_node(state, depth, alpha, beta, original_agent, 0, act)
             v = min(v, val)
             beta = min(beta, v)
-            if beta <= alpha:
+            if ENABLE_PRUNING and beta <= alpha:
                 self.nodes_pruned += 1
                 break
         return v
 
     def chance_node(self, state, depth, alpha, beta, original_agent, u_idx, action):
+
         agent_label = state.current_turn
         if action[0] == "Attack":
-            p_table = [(0.10, 0.1), (0.10, 0.2), (0.15, 0.35), (0.08, 0.43), (0.08, 0.51), (0.12, 0.63), (0.13, 0.76), (0.13, 0.89), (0.11, 1.0)]
-            if original_agent == 'C': p_table = [(0.5, 0.35), (0.5, 0.89)]
-            total_val = 0
-            for prob, roll in p_table:
+            if not ENABLE_CHANCE_EVENTS:
+            # DETERMINISTIC
                 sim = state.clone()
-                sim.execute_unit_action(agent_label, u_idx, "Attack", action[1], roll=roll-0.01)
+                sim.execute_unit_action(agent_label, u_idx, "Attack", action[1], roll=0.13)  # Full Success
                 sim.end_turn()
-                total_val += prob * self.get_search_node_value(sim, depth - 1, alpha, beta, original_agent)
-            return total_val
+                return self.get_search_node_value(sim, depth - 1, alpha, beta, original_agent)
+            else:
+                p_table = [(0.10, 0.1), (0.10, 0.2), (0.15, 0.35), (0.08, 0.43), (0.08, 0.51), (0.12, 0.63), (0.13, 0.76), (0.13, 0.89), (0.11, 1.0)]
+                if original_agent == 'C': p_table = [(0.5, 0.35), (0.5, 0.89)]
+                total_val = 0
+                for prob, roll in p_table:
+                    sim = state.clone()
+                    sim.execute_unit_action(agent_label, u_idx, "Attack", action[1], roll=roll-0.01)
+                    sim.end_turn()
+                    total_val += prob * self.get_search_node_value(sim, depth - 1, alpha, beta, original_agent)
+                return total_val
         else:
             sim = state.clone()
             sim.execute_unit_action(agent_label, u_idx, action[0], action[1], roll=0.5)
@@ -524,21 +534,28 @@ def step_game(game):
         return
     engine = SearchEngine(game)
     total_nodes, total_pruned, total_utility, last_act = 0, 0, 0, "Wait"
+    # Search and execute actions for each unit
     for i in range(len(agent.units)-1, -1, -1):
         res, val = engine.search(label, i, agent.max_depth)
         total_nodes += engine.nodes_explored
         total_pruned += engine.nodes_pruned
         total_utility += val
         last_act = res[0]
-        game.execute_unit_action(label, i, res[0], res[1])
+        
+        # Execute action and capture detailed outcome for the GUI log
+        outcome = game.execute_unit_action(label, i, res[0], res[1])
+        game.move_log.append(f"R{game.current_round} {label}: {outcome}")
+
     game.stats[label]['explored'] += total_nodes
     game.stats[label]['pruned'] += total_pruned
+    
+    # Original summary report for terminal and results.txt
     report = (f"Move {game.current_round} | Agent {label} | Action: {last_act}\n"
               f"Nodes explored: {total_nodes:,} | Pruned: {total_pruned:,}\n"
               f"Avg Utility: {total_utility/max(1,len(agent.units)):.2f}\n")
     print(report)
     with open("results.txt", "a") as f: f.write(report + "\n")
-    game.move_log.append(f"Round {game.current_round}: Agent {label} moved.")
+    
     game.end_turn()
     if game.is_game_over()[0]: display_summary(game)
     update_ui(game)

@@ -1,0 +1,606 @@
+Move 1 | Agent A | Action: Move
+Nodes explored: 233 | Pruned: 46
+Avg Utility: 36.25
+
+Move 1 | Agent B | Action: Wait
+Nodes explored: 155 | Pruned: 42
+Avg Utility: 42.75
+
+Move 1 | Agent C | Action: Move
+Nodes explored: 24 | Pruned: 4
+Avg Utility: 51.75
+
+Move 2 | Agent A | Action: Move
+Nodes explored: 201 | Pruned: 40
+Avg Utility: 32.25
+
+Move 2 | Agent B | Action: Wait
+Nodes explored: 216 | Pruned: 59
+Avg Utility: 38.75
+
+Move 2 | Agent C | Action: Move
+Nodes explored: 26 | Pruned: 6
+Avg Utility: 53.75
+
+Move 3 | Agent A | Action: Move
+Nodes explored: 269 | Pruned: 53
+Avg Utility: 29.25
+
+Move 3 | Agent B | Action: Wait
+Nodes explored: 410 | Pruned: 114
+Avg Utility: 36.50
+
+Move 3 | Agent C | Action: Move
+Nodes explored: 30 | Pruned: 5
+Avg Utility: 56.25
+
+Move 4 | Agent A | Action: Move
+Nodes explored: 557 | Pruned: 90
+Avg Utility: 27.25
+
+Move 4 | Agent B | Action: Wait
+Nodes explored: 1,158 | Pruned: 411
+Avg Utility: 47.00
+
+Move 4 | Agent C | Action: Move
+Nodes explored: 36 | Pruned: 9
+Avg Utility: 53.75
+
+Move 5 | Agent A | Action: Move
+Nodes explored: 374 | Pruned: 69
+Avg Utility: 27.25
+
+Move 5 | Agent B | Action: Wait
+Nodes explored: 591 | Pruned: 148
+Avg Utility: 43.75
+
+Move 5 | Agent C | Action: Move
+Nodes explored: 29 | Pruned: 8
+Avg Utility: 50.75
+
+Move 6 | Agent A | Action: Move
+Nodes explored: 383 | Pruned: 78
+Avg Utility: 31.25
+
+Move 6 | Agent B | Action: Wait
+Nodes explored: 804 | Pruned: 253
+Avg Utility: -2470.50
+
+Move 6 | Agent C | Action: Wait
+Nodes explored: 25 | Pruned: 11
+Avg Utility: 50.25
+
+Move 7 | Agent A | Action: Move
+Nodes explored: 479 | Pruned: 94
+Avg Utility: 35.25
+
+Move 7 | Agent B | Action: Wait
+Nodes explored: 1,328 | Pruned: 12
+Avg Utility: -9999.00
+
+Move 7 | Agent C | Action: Wait
+Nodes explored: 23 | Pruned: 11
+Avg Utility: 46.25
+
+Move 8 | Agent A | Action: Move
+Nodes explored: 659 | Pruned: 67
+Avg Utility: 35.55
+
+Move 8 | Agent C | Action: Move
+Nodes explored: 30 | Pruned: 10
+Avg Utility: 43.75
+
+Move 9 | Agent A | Action: Wait
+Nodes explored: 452 | Pruned: 38
+Avg Utility: 36.95
+
+Move 9 | Agent C | Action: Move
+Nodes explored: 48 | Pruned: 13
+Avg Utility: 40.75
+
+Move 10 | Agent A | Action: Wait
+Nodes explored: 149 | Pruned: 29
+Avg Utility: -9999.00
+
+Move 10 | Agent C | Action: Wait
+Nodes explored: 64 | Pruned: 0
+Avg Utility: -9999.00
+
+
+=== FINAL SUMMARY TABLE ===
+Agent      | Explored     | Pruned       | Efficiency
+-------------------------------------------------------
+A          | 3,756        | 604          | 16.1%
+B          | 4,662        | 1,039        | 22.3%
+C          | 335          | 77           | 23.0%
+
+Game Over Reason: All agents eliminated.
+Final Winner: Agent A (Score: 89)
+Move 1 | Agent A | Action: Move
+Nodes explored: 245 | Pruned: 45
+Avg Utility: 36.25
+
+Move 1 | Agent B | Action: Wait
+Nodes explored: 160 | Pruned: 40
+Avg Utility: 42.75
+
+Move 1 | Agent C | Action: Move
+Nodes explored: 24 | Pruned: 4
+Avg Utility: 51.75
+
+Move 2 | Agent A | Action: Move
+Nodes explored: 218 | Pruned: 51
+Avg Utility: 33.25
+
+Move 2 | Agent B | Action: Wait
+Nodes explored: 217 | Pruned: 60
+Avg Utility: 40.75
+
+Move 2 | Agent C | Action: Fortify
+Nodes explored: 26 | Pruned: 6
+Avg Utility: 53.75
+
+Move 3 | Agent A | Action: Move
+Nodes explored: 333 | Pruned: 62
+Avg Utility: 34.25
+
+Move 3 | Agent B | Action: Wait
+Nodes explored: 202 | Pruned: 57
+Avg Utility: 36.75
+
+Move 3 | Agent C | Action: Move
+Nodes explored: 26 | Pruned: 6
+Avg Utility: 53.75
+
+Move 4 | Agent A | Action: Move
+Nodes explored: 379 | Pruned: 60
+Avg Utility: 32.25
+
+Move 4 | Agent B | Action: Wait
+Nodes explored: 464 | Pruned: 136
+Avg Utility: 32.50
+
+Move 4 | Agent C | Action: Move
+Nodes explored: 26 | Pruned: 8
+Avg Utility: 51.75
+
+Move 5 | Agent A | Action: Wait
+Nodes explored: 366 | Pruned: 59
+Avg Utility: 33.25
+
+Move 5 | Agent B | Action: Wait
+Nodes explored: 537 | Pruned: 167
+Avg Utility: 33.00
+
+Move 5 | Agent C | Action: Move
+Nodes explored: 37 | Pruned: 7
+Avg Utility: 50.75
+
+Move 6 | Agent A | Action: Move
+Nodes explored: 464 | Pruned: 75
+Avg Utility: 32.25
+
+Move 6 | Agent B | Action: Wait
+Nodes explored: 309 | Pruned: 83
+Avg Utility: 28.75
+
+Move 6 | Agent C | Action: Fortify
+Nodes explored: 28 | Pruned: 7
+Avg Utility: 56.25
+
+Move 7 | Agent A | Action: Move
+Nodes explored: 398 | Pruned: 73
+Avg Utility: 33.25
+
+Move 7 | Agent B | Action: Wait
+Nodes explored: 403 | Pruned: 117
+Avg Utility: 24.75
+
+Move 7 | Agent C | Action: Fortify
+Nodes explored: 38 | Pruned: 8
+Avg Utility: 48.75
+
+Move 8 | Agent A | Action: Move
+Nodes explored: 426 | Pruned: 71
+Avg Utility: 31.75
+
+Move 8 | Agent B | Action: Wait
+Nodes explored: 244 | Pruned: 75
+Avg Utility: 20.75
+
+Move 8 | Agent C | Action: Fortify
+Nodes explored: 28 | Pruned: 7
+Avg Utility: 46.75
+
+Move 9 | Agent A | Action: Move
+Nodes explored: 446 | Pruned: 74
+Avg Utility: 35.75
+
+Move 9 | Agent B | Action: Wait
+Nodes explored: 367 | Pruned: 50
+Avg Utility: -9999.00
+
+Move 9 | Agent C | Action: Wait
+Nodes explored: 25 | Pruned: 8
+Avg Utility: 37.75
+
+Move 10 | Agent A | Action: Wait
+Nodes explored: 125 | Pruned: 34
+Avg Utility: -9999.00
+
+Move 10 | Agent C | Action: Wait
+Nodes explored: 24 | Pruned: 0
+Avg Utility: -9999.00
+
+
+=== FINAL SUMMARY TABLE ===
+Agent      | Explored     | Pruned       | Efficiency
+-------------------------------------------------------
+A          | 3,400        | 604          | 17.8%
+B          | 2,903        | 785          | 27.0%
+C          | 282          | 61           | 21.6%
+
+Game Over Reason: All agents eliminated.
+Final Winner: Agent A (Score: 94)
+Move 1 | Agent A | Action: Move
+Nodes explored: 256 | Pruned: 46
+Avg Utility: 35.25
+
+Move 1 | Agent B | Action: Move
+Nodes explored: 242 | Pruned: 67
+Avg Utility: 44.75
+
+Move 1 | Agent C | Action: Fortify
+Nodes explored: 30 | Pruned: 2
+Avg Utility: 68.25
+
+Move 2 | Agent A | Action: Move
+Nodes explored: 267 | Pruned: 66
+Avg Utility: 30.25
+
+Move 2 | Agent B | Action: Wait
+Nodes explored: 368 | Pruned: 81
+Avg Utility: 41.75
+
+Move 2 | Agent C | Action: Move
+Nodes explored: 40 | Pruned: 10
+Avg Utility: 82.67
+
+Move 3 | Agent A | Action: Move
+Nodes explored: 382 | Pruned: 80
+Avg Utility: 32.25
+
+Move 3 | Agent B | Action: Wait
+Nodes explored: 318 | Pruned: 62
+Avg Utility: 36.75
+
+Move 3 | Agent C | Action: Wait
+Nodes explored: 36 | Pruned: 11
+Avg Utility: 53.17
+
+Move 4 | Agent A | Action: Move
+Nodes explored: 433 | Pruned: 86
+Avg Utility: 33.25
+
+Move 4 | Agent B | Action: Wait
+Nodes explored: 421 | Pruned: 99
+Avg Utility: 29.75
+
+Move 4 | Agent C | Action: Wait
+Nodes explored: 26 | Pruned: 8
+Avg Utility: 55.25
+
+Move 5 | Agent A | Action: Move
+Nodes explored: 488 | Pruned: 103
+Avg Utility: 34.25
+
+Move 5 | Agent B | Action: Move
+Nodes explored: 566 | Pruned: 133
+Avg Utility: 23.25
+
+Move 5 | Agent C | Action: Wait
+Nodes explored: 27 | Pruned: 9
+Avg Utility: 55.25
+
+Move 6 | Agent A | Action: Move
+Nodes explored: 393 | Pruned: 71
+Avg Utility: 26.25
+
+Move 6 | Agent B | Action: Move
+Nodes explored: 3,356 | Pruned: 713
+Avg Utility: 19.53
+
+Move 6 | Agent C | Action: Wait
+Nodes explored: 32 | Pruned: 8
+Avg Utility: 54.25
+
+Move 7 | Agent A | Action: Attack
+Nodes explored: 342 | Pruned: 67
+Avg Utility: 23.75
+
+Move 7 | Agent B | Action: Fortify
+Nodes explored: 4,013 | Pruned: 714
+Avg Utility: 14.63
+
+Move 7 | Agent C | Action: Wait
+Nodes explored: 31 | Pruned: 7
+Avg Utility: 50.75
+
+Move 8 | Agent A | Action: Wait
+Nodes explored: 338 | Pruned: 70
+Avg Utility: 24.75
+
+Move 8 | Agent B | Action: Wait
+Nodes explored: 895 | Pruned: 188
+Avg Utility: 10.75
+
+Move 8 | Agent C | Action: Wait
+Nodes explored: 28 | Pruned: 10
+Avg Utility: 46.25
+
+Move 9 | Agent A | Action: Wait
+Nodes explored: 289 | Pruned: 63
+Avg Utility: 24.75
+
+Move 9 | Agent B | Action: Wait
+Nodes explored: 1,336 | Pruned: 96
+Avg Utility: -9999.00
+
+Move 9 | Agent C | Action: Wait
+Nodes explored: 28 | Pruned: 10
+Avg Utility: -4977.25
+
+Move 10 | Agent A | Action: Wait
+Nodes explored: 35 | Pruned: 0
+Avg Utility: -9999.00
+
+
+=== FINAL SUMMARY TABLE ===
+Agent      | Explored     | Pruned       | Efficiency
+-------------------------------------------------------
+A          | 3,223        | 652          | 20.2%
+B          | 11,515       | 2,153        | 18.7%
+C          | 278          | 75           | 27.0%
+
+Game Over Reason: All agents eliminated.
+Final Winner: Agent A (Score: 96)
+Move 1 | Agent A | Action: Move
+Nodes explored: 253 | Pruned: 49
+Avg Utility: 36.25
+
+Move 1 | Agent B | Action: Wait
+Nodes explored: 157 | Pruned: 42
+Avg Utility: 42.75
+
+Move 1 | Agent C | Action: Move
+Nodes explored: 24 | Pruned: 4
+Avg Utility: 51.75
+
+Move 2 | Agent A | Action: Move
+Nodes explored: 221 | Pruned: 46
+Avg Utility: 33.25
+
+Move 2 | Agent B | Action: Wait
+Nodes explored: 215 | Pruned: 58
+Avg Utility: 38.75
+
+Move 2 | Agent C | Action: Move
+Nodes explored: 26 | Pruned: 6
+Avg Utility: 53.75
+
+Move 3 | Agent A | Action: Move
+Nodes explored: 329 | Pruned: 63
+Avg Utility: 32.25
+
+Move 3 | Agent B | Action: Wait
+Nodes explored: 201 | Pruned: 53
+Avg Utility: 34.75
+
+Move 3 | Agent C | Action: Move
+Nodes explored: 26 | Pruned: 6
+Avg Utility: 54.75
+
+Move 4 | Agent A | Action: Move
+Nodes explored: 618 | Pruned: 83
+Avg Utility: 30.25
+
+Move 4 | Agent B | Action: Wait
+Nodes explored: 603 | Pruned: 191
+Avg Utility: 29.50
+
+Move 4 | Agent C | Action: Move
+Nodes explored: 32 | Pruned: 8
+Avg Utility: 57.75
+
+Move 5 | Agent A | Action: Move
+Nodes explored: 374 | Pruned: 78
+Avg Utility: 28.25
+
+Move 5 | Agent B | Action: Wait
+Nodes explored: 906 | Pruned: 256
+Avg Utility: 37.50
+
+Move 5 | Agent C | Action: Move
+Nodes explored: 31 | Pruned: 7
+Avg Utility: 58.75
+
+Move 6 | Agent A | Action: Move
+Nodes explored: 307 | Pruned: 50
+Avg Utility: 30.25
+
+Move 6 | Agent B | Action: Wait
+Nodes explored: 596 | Pruned: 142
+Avg Utility: 33.75
+
+Move 6 | Agent C | Action: Move
+Nodes explored: 23 | Pruned: 8
+Avg Utility: 58.75
+
+Move 7 | Agent A | Action: Move
+Nodes explored: 283 | Pruned: 51
+Avg Utility: 27.25
+
+Move 7 | Agent B | Action: Wait
+Nodes explored: 1,004 | Pruned: 218
+Avg Utility: -6656.17
+
+Move 7 | Agent C | Action: Move
+Nodes explored: 27 | Pruned: 9
+Avg Utility: 58.75
+
+Move 8 | Agent A | Action: Move
+Nodes explored: 478 | Pruned: 53
+Avg Utility: 26.25
+
+Move 8 | Agent C | Action: Wait
+Nodes explored: 23 | Pruned: 11
+Avg Utility: 58.25
+
+Move 9 | Agent A | Action: Move
+Nodes explored: 684 | Pruned: 91
+Avg Utility: 26.25
+
+Move 9 | Agent C | Action: Move
+Nodes explored: 32 | Pruned: 10
+Avg Utility: 55.25
+
+Move 10 | Agent A | Action: Wait
+Nodes explored: 115 | Pruned: 32
+Avg Utility: -9999.00
+
+Move 10 | Agent C | Action: Wait
+Nodes explored: 36 | Pruned: 0
+Avg Utility: -9999.00
+
+
+=== FINAL SUMMARY TABLE ===
+Agent      | Explored     | Pruned       | Efficiency
+-------------------------------------------------------
+A          | 3,662        | 596          | 16.3%
+B          | 3,682        | 960          | 26.1%
+C          | 280          | 69           | 24.6%
+
+Game Over Reason: All agents eliminated.
+Final Winner: Agent A (Score: 89)
+Move 1 | Agent A | Action: Move
+Nodes explored: 243 | Pruned: 45
+Avg Utility: 36.25
+
+Move 1 | Agent B | Action: Wait
+Nodes explored: 163 | Pruned: 38
+Avg Utility: 42.75
+
+Move 1 | Agent C | Action: Move
+Nodes explored: 24 | Pruned: 4
+Avg Utility: 51.75
+
+Move 2 | Agent A | Action: Move
+Nodes explored: 230 | Pruned: 50
+Avg Utility: 35.75
+
+Move 2 | Agent B | Action: Wait
+Nodes explored: 185 | Pruned: 52
+Avg Utility: 38.75
+
+Move 2 | Agent C | Action: Move
+Nodes explored: 26 | Pruned: 6
+Avg Utility: 53.75
+
+Move 3 | Agent A | Action: Move
+Nodes explored: 362 | Pruned: 65
+Avg Utility: 35.25
+
+Move 3 | Agent B | Action: Move
+Nodes explored: 232 | Pruned: 73
+Avg Utility: 34.75
+
+Move 3 | Agent C | Action: Move
+Nodes explored: 26 | Pruned: 6
+Avg Utility: 56.25
+
+Move 4 | Agent A | Action: Move
+Nodes explored: 463 | Pruned: 104
+Avg Utility: 25.25
+
+Move 4 | Agent B | Action: Move
+Nodes explored: 346 | Pruned: 95
+Avg Utility: 31.75
+
+Move 4 | Agent C | Action: Move
+Nodes explored: 28 | Pruned: 8
+Avg Utility: 58.25
+
+Move 5 | Agent A | Action: Move
+Nodes explored: 591 | Pruned: 135
+Avg Utility: 23.25
+
+Move 5 | Agent B | Action: Fortify
+Nodes explored: 1,669 | Pruned: 357
+Avg Utility: 25.50
+
+Move 5 | Agent C | Action: Move
+Nodes explored: 34 | Pruned: 10
+Avg Utility: 52.75
+
+Move 6 | Agent A | Action: Move
+Nodes explored: 584 | Pruned: 106
+Avg Utility: 16.25
+
+Move 6 | Agent B | Action: Wait
+Nodes explored: 850 | Pruned: 151
+Avg Utility: 16.00
+
+Move 6 | Agent C | Action: Move
+Nodes explored: 34 | Pruned: 4
+Avg Utility: 53.75
+
+Move 7 | Agent A | Action: Move
+Nodes explored: 560 | Pruned: 123
+Avg Utility: 12.25
+
+Move 7 | Agent B | Action: Wait
+Nodes explored: 1,088 | Pruned: 187
+Avg Utility: 8.50
+
+Move 7 | Agent C | Action: Wait
+Nodes explored: 26 | Pruned: 9
+Avg Utility: 39.25
+
+Move 8 | Agent A | Action: Move
+Nodes explored: 362 | Pruned: 92
+Avg Utility: 13.25
+
+Move 8 | Agent B | Action: Wait
+Nodes explored: 1,084 | Pruned: 172
+Avg Utility: -6665.83
+
+Move 8 | Agent C | Action: Move
+Nodes explored: 38 | Pruned: 9
+Avg Utility: 42.75
+
+Move 9 | Agent A | Action: Wait
+Nodes explored: 497 | Pruned: 68
+Avg Utility: 5.75
+
+Move 9 | Agent C | Action: Wait
+Nodes explored: 30 | Pruned: 8
+Avg Utility: 46.75
+
+Move 10 | Agent A | Action: Wait
+Nodes explored: 115 | Pruned: 33
+Avg Utility: -9999.00
+
+Move 10 | Agent C | Action: Wait
+Nodes explored: 30 | Pruned: 0
+Avg Utility: -9999.00
+
+
+=== FINAL SUMMARY TABLE ===
+Agent      | Explored     | Pruned       | Efficiency
+-------------------------------------------------------
+A          | 4,007        | 821          | 20.5%
+B          | 5,617        | 1,125        | 20.0%
+C          | 296          | 64           | 21.6%
+
+Game Over Reason: All agents eliminated.
+Final Winner: Agent C (Score: 98)
